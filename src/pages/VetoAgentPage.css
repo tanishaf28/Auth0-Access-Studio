@@ -1,0 +1,455 @@
+.veto-agent-page {
+  min-height: 100vh;
+  padding: 32px;
+  color: var(--text-h);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.08), transparent 26%),
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.06), transparent 22%),
+    radial-gradient(circle at 72% 68%, rgba(59, 130, 246, 0.04), transparent 26%),
+    linear-gradient(180deg, #050b12 0%, #09111c 100%);
+}
+
+.veto-agent-page::before,
+.veto-agent-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.veto-agent-page::before {
+  width: 480px;
+  height: 480px;
+  top: -150px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.08) 0%, transparent 68%);
+  animation: aurora-shift 13s ease-in-out infinite;
+}
+
+.veto-agent-page::after {
+  width: 360px;
+  height: 360px;
+  right: -110px;
+  bottom: -120px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 68%);
+  animation: aurora-shift 13s ease-in-out infinite reverse;
+  animation-delay: -4s;
+}
+
+.veto-agent-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.veto-hero,
+.approval-card,
+.activity-log,
+.veto-panel,
+.veto-status-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 17, 27, 0.9);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  transition: transform 220ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.approval-card.pending {
+  border-color: rgba(250, 204, 21, 0.34);
+  box-shadow:
+    var(--shadow),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 0 0 1px rgba(250, 204, 21, 0.08),
+    0 0 28px rgba(250, 204, 21, 0.14);
+  background:
+    linear-gradient(180deg, rgba(21, 18, 12, 0.98), rgba(10, 17, 27, 0.92)),
+    radial-gradient(circle at top left, rgba(250, 204, 21, 0.08), transparent 32%);
+}
+
+.activity-log.hot {
+  border-color: rgba(250, 204, 21, 0.34);
+  box-shadow:
+    var(--shadow),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 0 0 1px rgba(250, 204, 21, 0.1),
+    0 0 32px rgba(250, 204, 21, 0.16);
+  background:
+    linear-gradient(180deg, rgba(26, 20, 10, 0.98), rgba(10, 17, 27, 0.92)),
+    radial-gradient(circle at top right, rgba(250, 204, 21, 0.12), transparent 30%);
+}
+
+.veto-hero::before,
+.approval-card::before,
+.activity-log::before,
+.veto-panel::before,
+.veto-status-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  background-size: 200% 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.veto-hero:hover,
+.approval-card:hover,
+.activity-log:hover,
+.veto-panel:hover,
+.veto-status-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(153, 246, 228, 0.16);
+  box-shadow: var(--shadow), 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 0 24px rgba(20, 184, 166, 0.05);
+}
+
+.veto-hero:hover::before,
+.approval-card:hover::before,
+.activity-log:hover::before,
+.veto-panel:hover::before,
+.veto-status-card:hover::before {
+  animation: shimmer 900ms ease;
+}
+
+.veto-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 28px;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(11, 19, 29, 0.94), rgba(9, 15, 24, 0.9)),
+    radial-gradient(circle at 14% 22%, rgba(20, 184, 166, 0.07), transparent 26%),
+    radial-gradient(circle at 84% 20%, rgba(245, 158, 11, 0.05), transparent 22%);
+}
+
+.eyebrow,
+.panel-kicker,
+.status-label,
+.mini-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: #7dd3fc;
+}
+
+.veto-hero h1,
+.veto-panel h3,
+.approval-card h3,
+.veto-status-card h2 {
+  margin: 10px 0 12px;
+  letter-spacing: -0.04em;
+}
+
+.veto-hero h1 {
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1.02;
+}
+
+.lead,
+.veto-panel p,
+.approval-card p,
+.veto-status-card p,
+.log-entry {
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.hero-pills span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  transition: transform 180ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.hero-pills span:hover {
+  transform: translateY(-1px);
+  border-color: rgba(125, 211, 252, 0.22);
+  background: rgba(125, 211, 252, 0.06);
+}
+
+.veto-status-card {
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(8, 14, 22, 0.92);
+}
+
+.status-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.status-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+
+.status-badge.awaiting-approval {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+}
+
+.status-badge.approved {
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+}
+
+.status-badge.denied {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+
+.status-badge.fetching {
+  background: rgba(59, 130, 246, 0.12);
+  color: #bfdbfe;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.status-grid > div,
+.summary-row,
+.mini-metric,
+.log-entry,
+.veto-panel,
+.approval-card,
+.activity-log {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.status-grid > div {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 180ms ease, background 220ms ease, border-color 220ms ease;
+}
+
+.status-grid > div:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(153, 246, 228, 0.12);
+}
+
+.status-grid strong {
+  color: #f8fafc;
+}
+
+.veto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.veto-panel {
+  padding: 24px;
+  border-radius: 24px;
+  animation: card-in 0.5s ease both;
+}
+
+.veto-grid .veto-panel:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.veto-grid .veto-panel:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.veto-grid .veto-panel:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.veto-panel.alert {
+  background: rgba(19, 18, 20, 0.94);
+}
+
+.veto-panel.timeline ul {
+  padding-left: 18px;
+  margin: 18px 0 0;
+}
+
+.veto-panel.timeline li {
+  margin: 10px 0;
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.veto-panel.timeline li:hover {
+  transform: translateX(2px);
+  color: #f8fafc;
+}
+
+.cool-button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: #09111d;
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+}
+
+.cool-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+  box-shadow: 0 16px 24px rgba(15, 23, 42, 0.18);
+}
+
+.cool-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cool-button.danger {
+  color: #fff7ed;
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+}
+
+.cool-button.danger:hover:not(:disabled) {
+  box-shadow: 0 16px 24px rgba(217, 119, 6, 0.16);
+}
+
+.cool-button.ghost {
+  color: #e2e8f0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cool-button.ghost:hover:not(:disabled) {
+  box-shadow: 0 16px 24px rgba(15, 23, 42, 0.12);
+}
+
+.action-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.action-note {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.approval-zone {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.approval-card,
+.activity-log {
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.activity-log {
+  border-color: rgba(250, 204, 21, 0.16);
+  background:
+    linear-gradient(180deg, rgba(16, 15, 12, 0.95), rgba(10, 17, 27, 0.9)),
+    radial-gradient(circle at top right, rgba(250, 204, 21, 0.08), transparent 35%);
+}
+
+.activity-log .panel-kicker {
+  color: #facc15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.25);
+}
+
+.approval-card.pending h3 {
+  color: #fde68a;
+}
+
+.approval-card.pending .cool-button {
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.14);
+}
+
+.approval-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.activity-log {
+  display: grid;
+  gap: 12px;
+}
+
+.log-entry {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.log-entry.latest {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(245, 158, 11, 0.1));
+  border-color: rgba(250, 204, 21, 0.34);
+  color: #fef3c7;
+}
+
+.log-entry:hover {
+  transform: translateX(2px);
+  border-color: rgba(250, 204, 21, 0.28);
+  background: rgba(250, 204, 21, 0.08);
+}
+
+@media (min-width: 1025px) {
+  .approval-zone {
+    align-items: start;
+  }
+
+  .activity-log {
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .veto-hero,
+  .approval-zone,
+  .veto-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .veto-agent-page {
+    padding: 18px;
+  }
+
+  .veto-hero,
+  .veto-panel,
+  .approval-card,
+  .activity-log,
+  .veto-status-card {
+    border-radius: 20px;
+  }
+}

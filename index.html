@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auth0 Access Studio</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #667eea; font-family: system-ui; height: 100vh; overflow: hidden; }
+      #root { width: 100vw; height: 100vh; background: #667eea; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      console.log('HTML loaded, root element:', document.getElementById('root'));
+      window.addEventListener('error', (e) => {
+        console.error('Global error:', e.error);
+        document.body.innerHTML = '<pre style="color:white;padding:20px">' + e.error + '</pre>';
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

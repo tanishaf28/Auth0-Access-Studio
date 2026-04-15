@@ -1,0 +1,363 @@
+.context-page {
+  min-height: 100vh;
+  padding: 32px;
+  color: var(--text-h);
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.18), transparent 26%),
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 22%),
+    radial-gradient(circle at 72% 64%, rgba(59, 130, 246, 0.08), transparent 30%),
+    linear-gradient(180deg, #050b12 0%, #0a1420 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.context-page::before,
+.context-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.context-page::before {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -110px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, transparent 68%);
+  animation: aurora-shift 11s ease-in-out infinite;
+}
+
+.context-page::after {
+  width: 380px;
+  height: 380px;
+  top: -70px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 68%);
+  animation: aurora-shift 11s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.context-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.context-page .context-grid,
+.context-page .context-flow,
+.context-page .context-hero {
+  position: relative;
+  z-index: 1;
+}
+
+.context-page .context-grid::before,
+.context-page .context-flow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.18) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 24% 68%, rgba(20, 184, 166, 0.16) 0 1.4px, transparent 2.5px),
+    radial-gradient(circle at 48% 28%, rgba(255, 255, 255, 0.12) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 72% 78%, rgba(245, 158, 11, 0.14) 0 1.5px, transparent 2.6px),
+    radial-gradient(circle at 88% 34%, rgba(99, 102, 241, 0.12) 0 1.4px, transparent 2.4px);
+  opacity: 0.42;
+  pointer-events: none;
+  animation: float-dot 18s ease-in-out infinite alternate;
+}
+
+.context-hero,
+.context-card,
+.flow-panel,
+.context-summary-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 18, 28, 0.9);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  transition: border-color 300ms ease, box-shadow 300ms ease, transform 200ms ease;
+  animation: card-in 0.5s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.context-hero:hover,
+.context-card:hover,
+.flow-panel:hover {
+  border-color: rgba(153, 246, 228, 0.18);
+  box-shadow: var(--shadow), 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 0 28px rgba(20, 184, 166, 0.07);
+  transform: translateY(-1px);
+}
+
+.context-grid .context-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.context-grid .context-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.context-grid .context-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.context-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(10, 18, 28, 0.96) 0%, rgba(9, 17, 26, 0.88) 55%, rgba(15, 23, 36, 0.96) 100%),
+    radial-gradient(circle at 18% 24%, rgba(20, 184, 166, 0.11), transparent 32%),
+    radial-gradient(circle at 82% 22%, rgba(245, 158, 11, 0.08), transparent 26%);
+}
+
+.context-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(153, 246, 228, 0.06) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3.5s ease-in-out 0.6s both;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.context-kicker,
+.card-step {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.74rem;
+  color: #99f6e4;
+  text-shadow: 0 0 12px rgba(153, 246, 228, 0.5);
+}
+
+.context-copy h1,
+.context-card h3,
+.flow-panel h3 {
+  margin: 10px 0 12px;
+  letter-spacing: -0.04em;
+}
+
+.context-copy h1 {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1.02;
+  max-width: 11ch;
+}
+
+.context-lead,
+.context-card p,
+.flow-panel li,
+.summary-row span {
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.context-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.context-pills span {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  transition: border-color 250ms, background 250ms, transform 200ms;
+}
+
+.context-pills span:hover {
+  border-color: rgba(153, 246, 228, 0.3);
+  background: rgba(153, 246, 228, 0.07);
+  transform: translateY(-1px);
+}
+
+.context-summary-card {
+  padding: 22px;
+  border-radius: 24px;
+  display: grid;
+  gap: 14px;
+  background:
+    linear-gradient(180deg, rgba(9, 16, 26, 0.96), rgba(8, 13, 22, 0.92)),
+    radial-gradient(circle at top, rgba(153, 246, 228, 0.07), transparent 42%);
+}
+
+.summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 250ms, border-color 250ms;
+}
+
+.summary-row:hover {
+  background: rgba(153, 246, 228, 0.075);
+  border-color: rgba(153, 246, 228, 0.18);
+}
+
+.summary-row strong {
+  color: #f8fafc;
+  font-size: 1.02rem;
+}
+
+.context-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.context-card {
+  padding: 24px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(10, 18, 28, 0.94), rgba(8, 14, 22, 0.9)),
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.06), transparent 28%);
+}
+
+.context-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(153, 246, 228, 0.35), transparent);
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.context-card:hover::after {
+  opacity: 1;
+}
+
+.context-card.accent {
+  background:
+    linear-gradient(180deg, rgba(12, 38, 47, 0.96), rgba(10, 18, 28, 0.9)),
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 30%);
+}
+
+.context-card.accent::after {
+  background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.4), transparent);
+}
+
+.mini-metric {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 250ms, border-color 250ms;
+}
+
+.mini-metric:hover {
+  background: rgba(153, 246, 228, 0.08);
+  border-color: rgba(153, 246, 228, 0.18);
+}
+
+.mini-metric span {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mini-metric strong {
+  color: #f8fafc;
+}
+
+.context-flow {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.flow-panel {
+  padding: 24px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(10, 18, 28, 0.94), rgba(8, 14, 22, 0.9)),
+    radial-gradient(circle at top left, rgba(245, 158, 11, 0.05), transparent 28%);
+}
+
+.flow-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(153, 246, 228, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.flow-panel:hover::after {
+  opacity: 1;
+}
+
+.flow-panel.muted {
+  background:
+    linear-gradient(180deg, rgba(9, 17, 28, 0.96), rgba(7, 13, 20, 0.9)),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.06), transparent 30%);
+}
+
+.flow-panel ol,
+.flow-panel ul {
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+
+.flow-panel li {
+  margin: 10px 0;
+}
+
+@media (min-width: 1025px) {
+  .context-hero {
+    align-items: center;
+  }
+
+  .context-summary-card {
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .context-hero,
+  .context-grid,
+  .context-flow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .context-page {
+    padding: 18px;
+  }
+
+  .context-hero,
+  .context-card,
+  .flow-panel,
+  .context-summary-card {
+    border-radius: 20px;
+  }
+
+  .context-copy h1 {
+    max-width: none;
+  }
+}
